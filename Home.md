@@ -1,4 +1,4 @@
-# Základy programování
+ # Základy programování
 
 V této části se seznámíme se základy programovacího jazyka C/C++. Povíme si něco o proměnných, podmínkách, cyklech atd.
 
@@ -25,25 +25,24 @@ Desetinné proměnné (`float` a `double`) jsou vždy `signed`, nikdy nemohou b�
 
 #### Základní datové typy u mikrokontrolérů Atmel Mega:
 
------------------------------------------------------------------------------------------------------------------------------------
- Název             Popis                                 Velikost         Rozsah
-                                                         [bajty]
-------------  ------------------------------------  --------------------  ---------------------------------------------------------
- `bool`       typ sloužící pro logické operace       1                     může nabývat pouze hodnot 1 (`true`) nebo 0 (`false`)
 
- `char`       typ sloužící pro ukládání znaků       1                     `signed`: -128 až 127
-                                                                          `unsigned`: 0 až 255
-
- `int`        celé číslo                            2                     `signed`: -32,768 až 32,767 
-                                                                          `unsigned`: 0 až 65,535 
-
- `long`       celé číslo                            4                     `signed`: -2,147,483,648 až 2,147,483,647 
-                                                                          `unsigned`: 0 až 4,294,967,295 
-
- `float`      desetinné číslo                       4                     ±3,4 * 10 ^±38^ (s přesností na 7 číslic)
-
- `double`     desetinné číslo                       4                     ±3,4 * 10 ^±38^ (s přesností na 7 číslic)
------------------------------------------------------------------------------------------------------------------------------------
+|  Název       |      Popis                           |      Velikost        | Rozsah                                                    |
+|              |                                      |      [bajty]         |                                                           |
+| ------------ | ------------------------------------ | -------------------- | --------------------------------------------------------- |
+|  `bool`      | typ sloužící pro logické operace     | 1                    | může nabývat pouze hodnot 1 (`true`) nebo 0 (`false`)     |
+|              |                                      |                      |                                                           |
+|  `char`      | typ sloužící pro ukládání znaků      | 1                    | `signed`: -128 až 127                                     |
+|              |                                      |                      | `unsigned`: 0 až 255                                      |
+|              |                                      |                      |                                                           |
+|  `int`       | celé číslo                           | 2                    | `signed`: -32,768 až 32,767                               |
+|              |                                      |                      | `unsigned`: 0 až 65,535                                   |
+|              |                                      |                      |                                                           |
+|  `long`      | celé číslo                           | 4                    | `signed`: -2,147,483,648 až 2,147,483,647                 |
+|              |                                      |                      | `unsigned`: 0 až 4,294,967,295                            |
+|              |                                      |                      |                                                           |
+|  `float`     | desetinné číslo                      | 4                    | ±3,4 * 10 ^±38^ (s přesností na 7 číslic)                 |
+|              |                                      |                      |                                                           |
+|  `double`    | desetinné číslo                      | 4                    | ±3,4 * 10 ^±38^ (s přesností na 7 číslic)                 |
 
 
 | Název            | Popis                            | Velikost [bajty] | Rozsah                                                                    |
@@ -165,7 +164,7 @@ pole3D[1][1][0] = 'a';
 ### Aritmetické
 
 |  operátor     | popis                                                                                      |
-|-------------- | --------------------------------------------------------------------------------           |
+| :-----------: | --------------------------------------------------------------------------------           |
 |  `a + b`      | sčítání                                                                                    | 
 |  `a - b`      | odčítání                                                                                   | 
 |  `a * b`      | násobeni                                                                                   | 
@@ -178,7 +177,7 @@ pole3D[1][1][0] = 'a';
 ### Bitové
 
 |  operátor     | popis                                                                                      |
-|-------------- | --------------------------------------------------------------------------------           |
+| :-----------: | --------------------------------------------------------------------------------           |
 |  `a & b`      | bitový součin                                                                              |
 |  `a | b`      | bitový součet                                                                              |
 |  `a ^ b`      | bitový exklusivní součet                                                                   |
@@ -189,7 +188,7 @@ pole3D[1][1][0] = 'a';
 ### Logické
 
 |  operátor     | popis                                                                                      |
-|-------------- | --------------------------------------------------------------------------------           |
+| :-----------: | --------------------------------------------------------------------------------           |
 |  `a && b`     | logický součin - výraz je pravdivý, pokud oba výrazy `a` i `b` jsou pravdivé               |
 |  `a || b`     | logický součet - výraz je pravdivý, pokud alespoň jeden z výrazů `a` nebo `b` je pravdivý  |
 |   `!a`        | negace - výraz je pravdivý právě tehdy, pokud výraz `a` není pravdivý a naopak             |
@@ -199,7 +198,7 @@ pole3D[1][1][0] = 'a';
 Používají se téměř výhradně v podmínkách.
 
 |  operátor     | popis                                                                            |
-|-------------- | -------------------------------------------------------------------------------- |
+| :-----------: | -------------------------------------------------------------------------------- |
 |  `a == b`     | je pravda, pokud se hodnota proměnné  `a` rovná hodnotě proměnné  `b`            |
 |  `a != b`     | je pravda, pokud se hodnota proměnné  `a` NErovná hodnotě proměnné  `b`          |
 |  `a < b`      | je pravda, pokud je hodnota proměnné  `a` menší než hodnota proměnné  `b`        |
@@ -210,7 +209,7 @@ Používají se téměř výhradně v podmínkách.
 ### Přiřazovací
 
 |  operátor     | popis                                                                                              |
-|-------------- | --------------------------------------------------------------------------------                   |
+| :-----------: | --------------------------------------------------------------------------------                   |
 |  `a = b`      | přiřazení hodnoty proměnné  b do proměnné  `a`                                                     |
 |  `a += b`     | zvětšení hodnoty proměnné  `a` o hodnotu proměnné  `b` (jinak řečeno `a = a + b`)                  |
 |  `a -= b`     | zmenšení hodnoty proměnné  `a` o hodnotu proměnné  `b` (jinak řečeno `a = a - b`)                  |
@@ -233,7 +232,7 @@ Používají se téměř výhradně v podmínkách.
 Co se ovšem stane, pokud máme v rámci jednoho výrazu více operátorů? Operátory mají různou prioritu (některé mají přednost před jinými) podle následující tabulky (čím nižší     úroveň, tím vyšší priorita daného operátoru). Z pravidla je priorita stejná, jak v matematice. Pokud je ve výrazu více operátorů se stejnou prioritou, postupuje se zpravidla zleva doprava.
 
 |  úroveň  |  operátor                               | popis                                                    |
-|--------- | --------------------------------------- | ----------------------------                             |
+| :------: | --------------------------------------- | ----------------------------                             |
 |  2       | `() [] ++ --`                           | postfix                                                  |
 |  3       | `++ -- ~ ! sizeof`                      | prefix                                                   |
 |  3       | `+ -`                                   | unární mínus (unární plus je v podstatě nesmysl)         |
