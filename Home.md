@@ -1,0 +1,253 @@
+# Základy programování
+
+V této části se seznámíme se základy programovacího jazyka C/C++. Povíme si něco o proměnných, podmínkách, cyklech atd.
+
+## Co je to program
+
+Program je posloupnost příkazů, které musí počítač vykonat, aby splnil danou úlohu. My jako programátoři musíme vymyslet a zapsat program tak, aby vykonal, co chceme. U počítačů je ovšem jeden problém, dělají totiž přesně to, co jim naprogramujeme a ne to co bychom chtěli.
+
+## Komentáře
+
+Občas je dobré připsat si ke kódu poznámky, abychom časem věděli, proč jsme co napsali. V C++ jsou dva způsoby jak psát komentáře:
+ 
+ * `//` Tyto dvě lomítka uvozují komentář, trvající do konce řádku. Jakýkoli text od těchto dvou lomítek do konce řádku je komentář a na překlad a běh programu nemá vůbec žádný vliv
+ * `/* ... */` Tento styl komentáře je použitelný pro rozsáhlejší poznámky, neboť uvozovací sekvence `/*` může ležet klidně třeba 200 řádků před ukončovacím `*/`
+ 
+Kromě poznámek mají komentáře ještě jednu důležitou funkci. Při ladění programu se často stává, že potřebujeme, aby se určitý již napsaný kus kódu prostě neprovedl. Jedna možnost, jak toho dosáhnout je tento kus kódu prostě ze zdrojového souboru vyjmout (případně si ho uložit do jiného souboru, abychom o něj nepřišli). To je ale občas nešikovné. Lepší je daný kus kódu takzvaně zakomentovat. Prostě ho označíme jako komentář a kompilátor ho při překladu bude ignorovat.
+
+## Proměnná
+
+Proměnná je kus paměti počítače, který si můžeme v programu vyhradit pro naše data. Proměnné se dělí podle toho, jaká data v nich chceme ukládat. Podle typu proměnné se při jejím vytvoření zabere správně velký kus paměti. Bohužel v C++ není velikost proměnných daná pouze jejich typem, ale závisí také na překladači. Proto se může stát, že stejná proměnná bude jinak velká na PC a na mikroprocesoru (uP). Velikosti proměnných v následující tabulce jsou vzaté experimentálně pro mikrokontroléry Atmel Mega (AVR Studio 5), které budeme využívat na naší T-exkurzi a PC (Microsoft Visual Studio 2010), které by měli odpovídat hodnotám v nástroji Qt pro práci v Simulátoru.
+
+Všechny celočíselné proměnné (včetně typu `char`) se mohou vyskytovat ve dvou typech: se znamínkem (`signed`) a bez znamínka (`unsigned`). Proměnné se znamínkem mohou obsahovat kladná i záporná čísla (samozřejmě včetně nuly). Naopak proměnné bez znamínka mohou obsahovat pouze kladná čísla a nulu. Díky tomu jsou ale schopné pojmout dvakrát větší číslo než proměnné bez znamínka. Normálně jsou všechny proměnné se znamínkem. Potřebujeme-li proměnou bez znaménka, musíme ji při jejím vytváření uvodit slovem `unsigned`.
+
+Desetinné proměnné (`float` a `double`) jsou vždy `signed`, nikdy nemohou být `unsigned`!
+
+#### Základní datové typy u mikrokontrolérů Atmel Mega:
+
+-----------------------------------------------------------------------------------------------------------------------------------
+ Název             Popis                                 Velikost         Rozsah
+                                                         [bajty]
+------------  ------------------------------------  --------------------  ---------------------------------------------------------
+ `bool`       typ sloužící pro logické operace       1                     může nabývat pouze hodnot 1 (`true`) nebo 0 (`false`)
+
+ `char`       typ sloužící pro ukládání znaků       1                     `signed`: -128 až 127
+                                                                          `unsigned`: 0 až 255
+
+ `int`        celé číslo                            2                     `signed`: -32,768 až 32,767 
+                                                                          `unsigned`: 0 až 65,535 
+
+ `long`       celé číslo                            4                     `signed`: -2,147,483,648 až 2,147,483,647 
+                                                                          `unsigned`: 0 až 4,294,967,295 
+
+ `float`      desetinné číslo                       4                     ±3,4 * 10 ^±38^ (s přesností na 7 číslic)
+
+ `double`     desetinné číslo                       4                     ±3,4 * 10 ^±38^ (s přesností na 7 číslic)
+-----------------------------------------------------------------------------------------------------------------------------------
+
+
+| Název            | Popis                            | Velikost [bajty] | Rozsah                                                                    |
+| :------------:   | :------------------------------: | :--------------: | :---------------------------------------------------------- |
+| `bool`           | typ sloužící pro logické operace | 1                | může nabývat pouze hodnot 1 (`true`) nebo 0 (`false`)                     |
+| `char`           | typ sloužící pro ukládání znaků  | 1                | `signed`: -128 až 127  `unsigned`: 0 až 255                               |
+| `int`            | celé číslo                       | 2                | `signed`: -32,768 až 32,767  `unsigned`: 0 až 65,535                      |
+| `long`           | celé číslo                       | 4                | `signed`: -2,147,483,648 až 2,147,483,647  `unsigned`: 0 až 4,294,967,295 |
+| `float`          | desetinné číslo                  | 4                | ±3,4 * 10 ^±38^ (s přesností na 7 číslic)                                 |
+| `double`         | desetinné číslo                  | 4                | ±3,4 * 10 ^±38^ (s přesností na 7 číslic)                                 |
+ 
+ 
+#### Základní datové typy na PC
+ 
+| Název            | Popis                            | Velikost [bajty] |  Rozsah                                                                   |
+| :-------------:  | :------------------------------: | :--------------: | :---------------------------------------------------------- |
+| `bool`           | typ sloužící pro logické operace | 1                | může nabývat pouze hodnot 1 (`true`) nebo 0 (`false`)                     |
+| `char`           | typ sloužící pro ukládání znaků  | 1                | `signed`: -128 až 127  `unsigned`: 0 až 255                               |
+| `int`            | celé číslo                       | 4                | `signed`: -2,147,483,648 až 2,147,483,647  `unsigned`: 0 až 4,294,967,295 |
+| `long`           | celé číslo                       | 4                | `signed`: -2,147,483,648 až 2,147,483,647  `unsigned`: 0 až 4,294,967,295 |
+| `float`          | desetinné číslo                  | 4                | ±3,4 * 10 ^±38^ (s přesností na 7 číslic)                                 |
+| `double`         | desetinné číslo                  | 8                | ±1.7 * 10 ^±308^ (s přesností na 15 číslic)                               |
+ 
+
+Kompletní přehled datových typů jak pro mikrokontroléry tak PC můžete najít [zde](http://technika.tasemnice.eu/trac/wiki/cplusplus).  <http://technika.tasemnice.eu/trac/wiki/cplusplus> 
+ 
+<!-- 
+Kompletní tabulka pro PC
+| Název            | Popis                            | Velikost [bajty] |  Rozsah                                                                    |
+| :------------    | -------------------------------- | :--------------: | -------------------------------------------------------------------------- |
+| `bool`           | typ sloužící pro logické operace  | 1                | může nabývat pouze hodnot 1 (`true`) nebo 0 (`false`)                      |
+| `char`           | typ sloužící pro ukládání znaků  | 1                | `signed`: -128 až 127 \ `unsigned`: 0 až 255                               |
+| `short`          | celé číslo                       | 2                | `signed`: -32,768 až 32,767 \ `unsigned`: 0 až 65,535                      |
+| `int`            | celé číslo                       | 4                | `signed`: -2,147,483,648 až 2,147,483,647 \ `unsigned`: 0 až 4,294,967,295 |
+| `long`           | celé číslo                       | 4  | `signed`: -2,147,483,648 až 2,147,483,647 \ `unsigned`: 0 až 4,294,967,295 |
+| `long  long int` | celé číslo                       | 8  | `signed`: -9,223,372,036,854,775,808 až 9,223,372,036,854,775,807 \ `unsigned`: 0 až 18,446,744,073,709,551,615 |
+| `float`          | desetinné číslo                  | 4  | ±3,4 * 10 ^±38^ (s přesností na 7 číslic)                                              |
+| `double`         | desetinné číslo                  | 8  | ±1.7 * 10 ^±308^ (s přesností na 15 číslic)                                              |
+| `long double`    | desetinné číslo                  | 8  | ±1.7 * 10 ^±308^ (s přesností na 15 číslic)                                              |
+-->
+
+Dále se proměnné dělí na tzv. `lokální` a `globální`. Globální proměnné jsou vytvořené na začátku programu a jsou "viditelné" v celém programu. Naproti tomu lokální proměnné se vytvářejí uvnitř funkcí a jsou "viditelné" pouze ve funkci, ve které byly vytvořeny. Jejich nevýhodou je, že jakmile funkce skončí, všechny její proměnné zaniknou a ztrácí data. Obecně platí, že vytvořím-li proměnou uvnitř složených závorek, proměnná zaniká v okamžiku, kdy program dorazí k uzavírající složené závorce daného páru. Přesto ovšem doporučuji globální proměnné nepoužívat (vysvětlím u funkcí).
+
+**Doporučení:** Pojmenovávejte proměnné podle toho, co do nich ukládáte! Budete-li mít v programu 26 proměnných pojmenovaných podle abecedy `a` až `z`, nevyzná se v tom nikdo jiný a za chvilku ani vy ne. Proto například počítám-li s kruhem, budu mít proměnné pojmenované `obsah`, `obvod` a `prumer`. Dále abyste se vyhnuli problémům, používejte v názvech proměnných pouze písmena anglické abecedy, podtržítko ( `_` ) a číslice (název ale nikdy NESMÍ číslicí začínat!).
+
+**Upozornění:** C++ rozlišuje velikost písmen. To znamená, že proměnná `a` je jiná proměnná než `A`
+
+```cpp
+//příklad proměnné
+//globální proměnné typu int
+int napeti = 0; //se znaménkem 
+unsigned int prumer = 4; //bez znaménka
+
+int main()
+{
+    //lokální proměnné, dostupné pouze ve funkci main
+    float obvod = 3.14 * prumer;
+
+    double obsah; 
+    /* Zde jsme sice vytvořili proměnnou obsah, ale nepřiřadili 
+    jsme ji žádnou výchozí hodnotu.
+    To doporučujeme nikdy nedělat. Proměnou byste měli mít vždy
+    na začátku nastavit na výchozí hodnotu (např. 0), 
+    i když hodnotu můžu přiřadit dodatečně (viz další řádek). */
+
+    obsah = (3.14 * (prumer * prumer)) / 4;
+
+    napeti = 5;
+    char ch = 'a'; 
+    /* Znakové konstanty píšeme do apostrofu, kdybychom na apostrofy 
+    zapomněli, překladač by se snažil do proměnné "ch" uložit hodnotu 
+    proměnné "a" která ovsem neexistuje. To by vedlo k chybě a program 
+    by nesel přeložit. */
+
+    //další kód    
+} 
+```
+
+### Pole
+
+Potřebuji-li pracovat s více hodnotami stejného typu (nejen datový typ, ale i stejný "význam"), použiji pole. V podstatě se jedná o několik proměnných se stejným názvem, rozlišených číslem (indexem).
+
+Pole vytvoříme stejně jako normální proměnou, ale za její jméno napíšeme do hranatých závorek `[]` velikost pole (kolik bude mít prvků). Počet prvků pole nelze za běhu programu měnit. K prvkům pole potom přistupujeme tak, že napíšeme jméno pole následované opět hranatou závorkou s číslem prvku, se kterým chceme pracovat. **Pozor:** prvky jsou číslované od 0. Vytvoříme-li tedy pole 10 prvků, bude mít první prvek číslo 0 a poslední číslo 9. 
+
+Pole si můžeme představit jako tabulku s jedním sloupcem a `n` (počet prvků pole) řádky. Můžeme ale mít i pole mající více rozměrů. Dvojrozměrné pole je tabulka mající `n` řádků a `m` sloupců. Při přístupu k jejím prvkům pak indexujeme napřed řádek, potom sloupec. Trojrozměrné pole si můžeme představit jako kvádr složený z malých krychliček z nichž každá představuje jeden prvek pole. Krychličky jsou pak indexované podle jejich Xové, Ypsilonové a Zetové souřadnice v kvádru. U čtyř a více rozměrových polí už normálním lidem selhává představivost :-).
+
+Pozor, u vícerozměrných polí velmi rychle narůstá paměť potřebná k uložení pole. Mám-li jednorozměrné pole typu `int` (na PC, kde int má 4 bajty) o deseti prvcích, pak zabírá 40 bajtů paměti. Dvojrozměrné pole 10 x 10 prvků už ale zabírá 400 bajtů a třírozměrné 10 x 10 x 10 dokonce 4000 bajtů! Což u jednodušších mikrokontrolérů (např. v Arduinech - [ATmega328P](http://www.atmel.com/devices/atmega328p.aspx?tab=overview)) může být velký problém.
+
+
+```cpp
+//příklad pole
+double pole1[15]; 
+//vytvoření pole 15 proměnných typu double s názvem "pole1"
+int pole2[4] = {2, 7, 8, -14}; 
+//vytvoření pole 4 proměnných typu int s názvem "pole2" a jejich inicializace
+char pole3D[4][5][2]; 
+//vytvoření třírozměrného pole typu char
+
+/*
+int velikost = 10;
+int pole[velikost];
+Toto NELZE provést, počet prvku v poli musíme při jeho vytváření zadat číslem!
+*/
+
+// ...
+
+pole1[13] = 16.715; 
+// přiřazení hodnoty 16.715 do předposledního prvku (prvku s indexem 13) pole1
+
+int i = 2;
+++pole2[i]; //zvětšení hodnoty o jednu prvku s indexem i (2) pole "pole2"
+
+pole3D[1][1][0] = 'a';
+
+// ...
+```
+
+## Operátory 
+### Aritmetické
+
+---------- --------------------------------------------------------------------------------
+  `a + b`  sčítání
+  `a - b`  odčítání 
+  `a * b`  násobeni 
+  `a / b`  dělení 
+  `a % b`  zbytek po celočíselném dělení (`8 % 3 = 2`)
+  `++a`    inkrementace (zvětšení o jednu) proměnné `a` (jinak řečeno `a = a + 1`) 
+  `--a`    dekrementace (zmenšení o jednu) proměnné `a` (jinak řečeno `a = a - 1`) 
+  `-a`     unární mínus ( `a * (-1)` ) 
+---------- --------------------------------------------------------------------------------
+
+### Bitové
+-------------- --------------------------------------------------------------------------------
+  `a & b`      bitový součin
+  `a | b`      bitový součet 
+  `a ^ b`      bitový exklusivní součet 
+  `a << b`     bitový posun doleva 
+  `a >> b`     bitový posun doprava
+  `~a`         negace
+-------------- --------------------------------------------------------------------------------
+
+### Logické
+-------------- --------------------------------------------------------------------------------
+  `a && b`     logický součin - výraz je pravdivý, pokud oba výrazy `a` i `b` jsou pravdivé 
+  `a || b`     logický součet - výraz je pravdivý, pokud alespoň jeden z výrazů `a` nebo `b` je pravdivý 
+   `!a`        negace - výraz je pravdivý právě tehdy, pokud výraz `a` není pravdivý a naopak
+-------------- --------------------------------------------------------------------------------
+
+### Porovnávací
+
+Používají se téměř výhradně v podmínkách.
+
+-------------- --------------------------------------------------------------------------------
+  `a == b`     je pravda, pokud se hodnota proměnné  `a` rovná hodnotě proměnné  `b`
+  `a != b`     je pravda, pokud se hodnota proměnné  `a` NErovná hodnotě proměnné  `b`
+  `a < b`      je pravda, pokud je hodnota proměnné  `a` menší než hodnota proměnné  `b`
+  `a > b`      je pravda, pokud je hodnota proměnné  `a` větší než hodnota proměnné  `b`
+  `a <= b`     je pravda, pokud je hodnota proměnné  `a` menší nebo rovna hodnotě proměnné  `b`
+  `a >= b`     je pravda, pokud je hodnota proměnné  `a` větší nebo rovna hodnotě proměnné  `b`
+-------------- --------------------------------------------------------------------------------
+
+### Přiřazovací
+
+-------------- --------------------------------------------------------------------------------
+  `a = b`      přiřazení hodnoty proměnné  b do proměnné  `a`
+  `a += b`     zvětšení hodnoty proměnné  `a` o hodnotu proměnné  `b` (jinak řečeno `a = a + b`)
+  `a -= b`     zmenšení hodnoty proměnné  `a` o hodnotu proměnné  `b` (jinak řečeno `a = a - b`)
+  `a *= b`     vynásobení hodnoty proměnné  `a` hodnotou proměnné  `b`, výsledek se uloží zpět do proměnné  `a` 
+                (jinak řečeno `a = a * b`)
+  `a /= b`     vydělení hodnoty proměnné  `a` hodnotou proměnné  `b`, výsledek se uloží zpět do proměnné  `a` 
+                (jinak řečeno `a = a / b`)
+  `a %= b`     vypočítá se zbytek po dělení proměnné  `a` proměnou `b` a uloží se do proměnné  `a` 
+                (jinak řečeno `a = a % b`)
+  `a &= b`     provede si bitový součin proměnné  `a` a `b` a výsledek se uloží do proměnné  `a` 
+                (jinak řečeno `a = a & b`)
+  `a |= b`     provede si bitový součet proměnné  `a` a `b` a výsledek se uloží do proměnné  `a` 
+                (jinak řečeno `a = a | b`)
+  `a ^= b`     provede si bitový exklusivní součin proměnné  `a` a `b` a výsledek se uloží do proměnné  `a` 
+                (jinak řečeno `a = a ^ b`)
+  `a <<= b`    proměnná `a` se posune o `b` bitů doleva (jinak řečeno `a = a << b`)
+  `a >>= b`    proměnná `a` se posune o `b` bitů doprava (jinak řečeno `a = a >> b`)
+-------------- --------------------------------------------------------------------------------
+
+### Priorita operátorů 
+Co se ovšem stane, pokud máme v rámci jednoho výrazu více operátorů? Operátory mají různou prioritu (některé mají přednost před jinými) podle následující tabulky (čím nižší     úroveň, tím vyšší priorita daného operátoru). Z pravidla je priorita stejná, jak v matematice. Pokud je ve výrazu více operátorů se stejnou prioritou, postupuje se zpravidla zleva doprava.
+
+  úroveň    operátor                               popis 
+---------  --------------------------------------- ----------------------------
+  2        `() [] ++ --`                           postfix
+  3        `++ -- ~ ! sizeof`                      prefix
+  3        `+ -`                                   unární mínus (unární plus je v podstatě nesmysl)
+  6        `* / %`                                 násobení, dělení
+  7        `+ -`                                   sčítání, odčítání
+  8        `<< >>`                                 bitový posuv
+  9        `< > <= >=`                             porovnání velikosti
+  10       `== !=`                                 rovnost, nerovnost
+  11       `&`                                     bitový součin
+  12       `^`                                     bitový exklusivní součet
+  13       `|`                                     bitový součet
+  14       `&&`                                    logický součin
+  15       `||`                                    logický součet
+  17       `= *= /= %= += -= >>= <<= &= ^= |=`     přiřazovací operátory
+
+Pokud si prioritou nejsem jistý, uzavřu podvýrazy mající přednost do kulatých závorek `()` jak v matematice.
+
+Jak jste si asi všimly, nejsou v tabulce priority uvedeny všechny úrovně. To proto, že ne všechny operátory jsou na této stránce uvedeny a nechceme Vám zbytečně zamotat hlavu. Pokud by někdo měl zájem o kompletní seznam operátorů, doporučujeme [wiki](http://en.wikipedia.org/wiki/Operators_in_C_and_C%2B%2B) nebo [cplusplus.com](http://cplusplus.com/doc/tutorial/operators) (zde jsou i příklady použití). 
+
