@@ -1,6 +1,5 @@
 
 |  Název       |      Popis                           |      Velikost        | Rozsah                                                    |
-|              |                                      |      [bajty]         |                                                           |
 | :----------: | :----------------------------------- | :------------------: | :-------------------------------------------------------- |
 |  `bool`      | typ sloužící pro logické operace     | 1                    | může nabývat pouze hodnot 1 (`true`) nebo 0 (`false`)     |
 |  `char`      | typ sloužící pro ukládání znaků      | 1                    | `signed`: -128 až 127                                     |
