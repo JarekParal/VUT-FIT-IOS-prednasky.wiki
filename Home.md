@@ -225,7 +225,6 @@ Používají se téměř výhradně v podmínkách.
 |               |  (jinak řečeno `a = a ^ b`)                                                                        |
 |  `a <<= b`    | proměnná `a` se posune o `b` bitů doleva (jinak řečeno `a = a << b`)                               |
 |  `a >>= b`    | proměnná `a` se posune o `b` bitů doprava (jinak řečeno `a = a >> b`)                              |
-|-------------- | --------------------------------------------------------------------------------                   |
 
 ### Priorita operátorů 
 Co se ovšem stane, pokud máme v rámci jednoho výrazu více operátorů? Operátory mají různou prioritu (některé mají přednost před jinými) podle následující tabulky (čím nižší     úroveň, tím vyšší priorita daného operátoru). Z pravidla je priorita stejná, jak v matematice. Pokud je ve výrazu více operátorů se stejnou prioritou, postupuje se zpravidla zleva doprava.
