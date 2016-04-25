@@ -164,46 +164,48 @@ pole3D[1][1][0] = 'a';
 ## Operátory 
 ### Aritmetické
 
----------- --------------------------------------------------------------------------------
-  `a + b`  sčítání
-  `a - b`  odčítání 
-  `a * b`  násobeni 
-  `a / b`  dělení 
-  `a % b`  zbytek po celočíselném dělení (`8 % 3 = 2`)
-  `++a`    inkrementace (zvětšení o jednu) proměnné `a` (jinak řečeno `a = a + 1`) 
-  `--a`    dekrementace (zmenšení o jednu) proměnné `a` (jinak řečeno `a = a - 1`) 
-  `-a`     unární mínus ( `a * (-1)` ) 
----------- --------------------------------------------------------------------------------
+|  operátor     | popis                                                                                      |
+|-------------- | --------------------------------------------------------------------------------           |
+|  `a + b`      | sčítání                                                                                    | 
+|  `a - b`      | odčítání                                                                                   | 
+|  `a * b`      | násobeni                                                                                   | 
+|  `a / b`      | dělení                                                                                     | 
+|  `a % b`      | zbytek po celočíselném dělení (`8 % 3 = 2`)                                                | 
+|  `++a`        | inkrementace (zvětšení o jednu) proměnné `a` (jinak řečeno `a = a + 1`)                    | 
+|  `--a`        | dekrementace (zmenšení o jednu) proměnné `a` (jinak řečeno `a = a - 1`)                    | 
+|  `-a`         | unární mínus ( `a * (-1)` )                                                                | 
 
 ### Bitové
--------------- --------------------------------------------------------------------------------
-  `a & b`      bitový součin
-  `a | b`      bitový součet 
-  `a ^ b`      bitový exklusivní součet 
-  `a << b`     bitový posun doleva 
-  `a >> b`     bitový posun doprava
-  `~a`         negace
--------------- --------------------------------------------------------------------------------
+
+|  operátor     | popis                                                                                      |
+|-------------- | --------------------------------------------------------------------------------           |
+|  `a & b`      | bitový součin                                                                              |
+|  `a | b`      | bitový součet                                                                              |
+|  `a ^ b`      | bitový exklusivní součet                                                                   |
+|  `a << b`     | bitový posun doleva                                                                        |
+|  `a >> b`     | bitový posun doprava                                                                       |
+|  `~a`         | negace                                                                                     |
 
 ### Logické
--------------- --------------------------------------------------------------------------------
-  `a && b`     logický součin - výraz je pravdivý, pokud oba výrazy `a` i `b` jsou pravdivé 
-  `a || b`     logický součet - výraz je pravdivý, pokud alespoň jeden z výrazů `a` nebo `b` je pravdivý 
-   `!a`        negace - výraz je pravdivý právě tehdy, pokud výraz `a` není pravdivý a naopak
--------------- --------------------------------------------------------------------------------
+
+|  operátor     | popis                                                                                      |
+|-------------- | --------------------------------------------------------------------------------           |
+|  `a && b`     | logický součin - výraz je pravdivý, pokud oba výrazy `a` i `b` jsou pravdivé               |
+|  `a || b`     | logický součet - výraz je pravdivý, pokud alespoň jeden z výrazů `a` nebo `b` je pravdivý  |
+|   `!a`        | negace - výraz je pravdivý právě tehdy, pokud výraz `a` není pravdivý a naopak             |
 
 ### Porovnávací
 
 Používají se téměř výhradně v podmínkách.
 
--------------- --------------------------------------------------------------------------------
-  `a == b`     je pravda, pokud se hodnota proměnné  `a` rovná hodnotě proměnné  `b`
-  `a != b`     je pravda, pokud se hodnota proměnné  `a` NErovná hodnotě proměnné  `b`
-  `a < b`      je pravda, pokud je hodnota proměnné  `a` menší než hodnota proměnné  `b`
-  `a > b`      je pravda, pokud je hodnota proměnné  `a` větší než hodnota proměnné  `b`
-  `a <= b`     je pravda, pokud je hodnota proměnné  `a` menší nebo rovna hodnotě proměnné  `b`
-  `a >= b`     je pravda, pokud je hodnota proměnné  `a` větší nebo rovna hodnotě proměnné  `b`
--------------- --------------------------------------------------------------------------------
+|  operátor     | popis                                                                            |
+|-------------- | -------------------------------------------------------------------------------- |
+|  `a == b`     | je pravda, pokud se hodnota proměnné  `a` rovná hodnotě proměnné  `b`            |
+|  `a != b`     | je pravda, pokud se hodnota proměnné  `a` NErovná hodnotě proměnné  `b`          |
+|  `a < b`      | je pravda, pokud je hodnota proměnné  `a` menší než hodnota proměnné  `b`        |
+|  `a > b`      | je pravda, pokud je hodnota proměnné  `a` větší než hodnota proměnné  `b`        |
+|  `a <= b`     | je pravda, pokud je hodnota proměnné  `a` menší nebo rovna hodnotě proměnné  `b` |
+|  `a >= b`     | je pravda, pokud je hodnota proměnné  `a` větší nebo rovna hodnotě proměnné  `b` |
 
 ### Přiřazovací
 
