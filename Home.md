@@ -207,6 +207,8 @@ Používají se téměř výhradně v podmínkách.
 
 ### Přiřazovací
 
+|  operátor     | popis                                                                                              |
+|-------------- | --------------------------------------------------------------------------------                   |
 |  `a = b`      | přiřazení hodnoty proměnné  b do proměnné  `a`                                                     |
 |  `a += b`     | zvětšení hodnoty proměnné  `a` o hodnotu proměnné  `b` (jinak řečeno `a = a + b`)                  |
 |  `a -= b`     | zmenšení hodnoty proměnné  `a` o hodnotu proměnné  `b` (jinak řečeno `a = a - b`)                  |
