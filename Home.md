@@ -207,47 +207,48 @@ Používají se téměř výhradně v podmínkách.
 
 ### Přiřazovací
 
--------------- --------------------------------------------------------------------------------
-  `a = b`      přiřazení hodnoty proměnné  b do proměnné  `a`
-  `a += b`     zvětšení hodnoty proměnné  `a` o hodnotu proměnné  `b` (jinak řečeno `a = a + b`)
-  `a -= b`     zmenšení hodnoty proměnné  `a` o hodnotu proměnné  `b` (jinak řečeno `a = a - b`)
-  `a *= b`     vynásobení hodnoty proměnné  `a` hodnotou proměnné  `b`, výsledek se uloží zpět do proměnné  `a` 
-                (jinak řečeno `a = a * b`)
-  `a /= b`     vydělení hodnoty proměnné  `a` hodnotou proměnné  `b`, výsledek se uloží zpět do proměnné  `a` 
-                (jinak řečeno `a = a / b`)
-  `a %= b`     vypočítá se zbytek po dělení proměnné  `a` proměnou `b` a uloží se do proměnné  `a` 
-                (jinak řečeno `a = a % b`)
-  `a &= b`     provede si bitový součin proměnné  `a` a `b` a výsledek se uloží do proměnné  `a` 
-                (jinak řečeno `a = a & b`)
-  `a |= b`     provede si bitový součet proměnné  `a` a `b` a výsledek se uloží do proměnné  `a` 
-                (jinak řečeno `a = a | b`)
-  `a ^= b`     provede si bitový exklusivní součin proměnné  `a` a `b` a výsledek se uloží do proměnné  `a` 
-                (jinak řečeno `a = a ^ b`)
-  `a <<= b`    proměnná `a` se posune o `b` bitů doleva (jinak řečeno `a = a << b`)
-  `a >>= b`    proměnná `a` se posune o `b` bitů doprava (jinak řečeno `a = a >> b`)
--------------- --------------------------------------------------------------------------------
+|-------------- | --------------------------------------------------------------------------------                   |
+|  `a = b`      | přiřazení hodnoty proměnné  b do proměnné  `a`                                                     |
+|  `a += b`     | zvětšení hodnoty proměnné  `a` o hodnotu proměnné  `b` (jinak řečeno `a = a + b`)                  |
+|  `a -= b`     | zmenšení hodnoty proměnné  `a` o hodnotu proměnné  `b` (jinak řečeno `a = a - b`)                  |
+|  `a *= b`     | vynásobení hodnoty proměnné  `a` hodnotou proměnné  `b`, výsledek se uloží zpět do proměnné  `a`   |
+|               |  (jinak řečeno `a = a * b`)                                                                        |
+|  `a /= b`     | vydělení hodnoty proměnné  `a` hodnotou proměnné  `b`, výsledek se uloží zpět do proměnné  `a`     |
+|               |  (jinak řečeno `a = a / b`)                                                                        |
+|  `a %= b`     | vypočítá se zbytek po dělení proměnné  `a` proměnou `b` a uloží se do proměnné  `a`                |
+|               |  (jinak řečeno `a = a % b`)                                                                        |
+|  `a &= b`     | provede si bitový součin proměnné  `a` a `b` a výsledek se uloží do proměnné  `a`                  |
+|               |  (jinak řečeno `a = a & b`)                                                                        |
+|  `a |= b`     | provede si bitový součet proměnné  `a` a `b` a výsledek se uloží do proměnné  `a`                  |
+|               |  (jinak řečeno `a = a | b`)                                                                        |
+|  `a ^= b`     | provede si bitový exklusivní součin proměnné  `a` a `b` a výsledek se uloží do proměnné  `a`       |
+|               |  (jinak řečeno `a = a ^ b`)                                                                        |
+|  `a <<= b`    | proměnná `a` se posune o `b` bitů doleva (jinak řečeno `a = a << b`)                               |
+|  `a >>= b`    | proměnná `a` se posune o `b` bitů doprava (jinak řečeno `a = a >> b`)                              |
+|-------------- | --------------------------------------------------------------------------------                   |
 
 ### Priorita operátorů 
 Co se ovšem stane, pokud máme v rámci jednoho výrazu více operátorů? Operátory mají různou prioritu (některé mají přednost před jinými) podle následující tabulky (čím nižší     úroveň, tím vyšší priorita daného operátoru). Z pravidla je priorita stejná, jak v matematice. Pokud je ve výrazu více operátorů se stejnou prioritou, postupuje se zpravidla zleva doprava.
 
-  úroveň    operátor                               popis 
----------  --------------------------------------- ----------------------------
-  2        `() [] ++ --`                           postfix
-  3        `++ -- ~ ! sizeof`                      prefix
-  3        `+ -`                                   unární mínus (unární plus je v podstatě nesmysl)
-  6        `* / %`                                 násobení, dělení
-  7        `+ -`                                   sčítání, odčítání
-  8        `<< >>`                                 bitový posuv
-  9        `< > <= >=`                             porovnání velikosti
-  10       `== !=`                                 rovnost, nerovnost
-  11       `&`                                     bitový součin
-  12       `^`                                     bitový exklusivní součet
-  13       `|`                                     bitový součet
-  14       `&&`                                    logický součin
-  15       `||`                                    logický součet
-  17       `= *= /= %= += -= >>= <<= &= ^= |=`     přiřazovací operátory
+|  úroveň  |  operátor                               | popis                                                    |
+|--------- | --------------------------------------- | ----------------------------                             |
+|  2       | `() [] ++ --`                           | postfix                                                  |
+|  3       | `++ -- ~ ! sizeof`                      | prefix                                                   |
+|  3       | `+ -`                                   | unární mínus (unární plus je v podstatě nesmysl)         |
+|  6       | `* / %`                                 | násobení, dělení                                         |
+|  7       | `+ -`                                   | sčítání, odčítání                                        |
+|  8       | `<< >>`                                 | bitový posuv                                             |
+|  9       | `< > <= >=`                             | porovnání velikosti                                      |
+|  10      | `== !=`                                 | rovnost, nerovnost                                       |
+|  11      | `&`                                     | bitový součin                                            |
+|  12      | `^`                                     | bitový exklusivní součet                                 |
+|  13      | `|`                                     | bitový součet                                            |
+|  14      | `&&`                                    | logický součin                                           |
+|  15      | `||`                                    | logický součet                                           |
+|  17      | `= *= /= %= += -= >>= <<= &= ^= |=`     | přiřazovací operátory                                    |
 
 Pokud si prioritou nejsem jistý, uzavřu podvýrazy mající přednost do kulatých závorek `()` jak v matematice.
 
 Jak jste si asi všimly, nejsou v tabulce priority uvedeny všechny úrovně. To proto, že ne všechny operátory jsou na této stránce uvedeny a nechceme Vám zbytečně zamotat hlavu. Pokud by někdo měl zájem o kompletní seznam operátorů, doporučujeme [wiki](http://en.wikipedia.org/wiki/Operators_in_C_and_C%2B%2B) nebo [cplusplus.com](http://cplusplus.com/doc/tutorial/operators) (zde jsou i příklady použití). 
+
 
