@@ -441,9 +441,87 @@ Příkazy `break;` a `continue;` se používají uvnitř cyklů k ovlivnění je
 
 Kdybychom  měli celý program psát příkaz po příkazu tak jak jdou za sebou, byl by delší program za chvilku hrozně nepřehledný. Navíc určité kusy kódu by se často opakovaly, protože prostě často je potřeba dělat stejnou věc na různých místech programu. 
 
-Způsob jak to udělat lépe jsou právě funkce. Prostě vezmeme několik vzájemně souvisejících příkazů, dělajících dohromady nějakou konkrétní věc a zapouzdříme je do funkce. Když pak v programu potřebujeme tu věc provést, prostě zavoláme danou funkci a je to. 
+Způsob jak to udělat lépe jsou právě funkce. Vezmeme několik vzájemně souvisejících příkazů, dělajících dohromady nějakou konkrétní věc a zapouzdříme je do funkce. Když pak v programu potřebujeme tu věc provést, prostě zavoláme danou funkci a je to. 
 
 Při volání můžeme funkci předat nějaké parametry a funkce nám může nějaký parametr vrátit.
 
 Na příklad potřebujeme na různých místech programu počítat `a`^`n`^ (pro jednoduchost řekněme že `n` jsou celá kladná čísla včetně nuly). Na to v C++ neexistuje operátor, proto si na to musíme napsat vlastní funkci.
 
+```cpp
+//funkce umocni pro výpočet výrazu (a na n)
+double umocni (double a, unsigned int n) 
+/* zde jsme si vytvořili funkci jménem umocni; 
+funkce vrací číslo typu double;
+    funkci předáváme dva parametry:
+    - číslo typu double, se kterým ve funkci pracujeme jako s proměnou a; 
+    proměnná a je lokální (odnikud odjinud než z funkce umocni není vidět)
+    - číslo typu unsigned int, ve funkci jako lokální proměnná n  */
+{ /*vše co je v těchto složených závorkách se nazývá tělo funkce a provede se 
+pokaždé když funkci zavoláme*/
+    double vysledek = a; 
+    /*vytvořili jsme si lokální proměnnou "vysledek" a inicializovali ji 
+    hodnotou proměnné "a"*/
+
+    if ( n == 0 ) 
+    /*podmínka, obsah následujících složených závorek se provede pouze pokud 
+    je v proměnné "n" nula*/
+    {
+          return 1; 
+          /* příkaz return okamžitě ukončí provádění funkce, ma-li funkce 
+          vracet hodnotu, musí byt tato hodnota za return napsaná
+          (v tomto případě jedna, neboť cokoli na nultou je jedna) */
+    }
+
+    for(unsigned int i = 0; i != (n - 1); ++i) 
+    //cyklus pro proměnou i od nuly do hodnotu "n" méně jedna
+    {
+        vysledek *= a; //násobení proměnné výsledek proměnou "a"
+    }
+
+    return vysledek; 
+    //konec funkce; funkce zde vrací hodnotu proměnné "vysledek"
+}
+
+int main()
+{
+    double mocnenec = 4;
+    unsigned int mocnitel = 3;
+    double kolik = 0;
+
+    //...
+
+    kolik = umocni(mocnenec, mocnitel); 
+    /* zde voláme naši funkci umocni a jako parametry ji předáváme hodnoty 
+    proměnných "mocnenec" a "mocnitel" funkce nám vrátí spočítanou hodnotu 
+    ("mocnenec" na "mocnitel"), kterou si uložíme do proměnné "kolik" */
+}
+```
+
+
+Stejně jak u proměnných, doporučuji pojmenovávat funkce podle toho co dělají.
+
+Z matematiky víme, že výstup funkce závisí pouze na jejím vstupu. Aby to byla pravda, nesmí funkci ovlivňovat žádné jiné faktory. V našem případě to znamená, že návratová hodnota funkce závisí pouze na parametrech, které funkci předáme (toto se samozřejmě netýká funkcí, po kterých chceme například vracet kód uživatelem stisknuté klávesy apod.). Proto by do funkce neměly zasahovat takové věci jako globální proměnná (samozřejmě existují výjimky, kdy vyhnout se použití globální proměnné  ve funkci je prakticky nerealizovatelné). A nemáme-li ve funkcích používat globální proměnné , pak není důvod je mít, jak už jsem psal výše.
+
+### Rekurzivní funkce 
+Uvnitř funkce mohu volat jiné funkce. Speciální případ je, když funkce ve svém těle volá sama sebe. Takovéto funkci se pak říká rekurzivní. Rekurzivní funkce se dají využít například pro vše zmíněný výpočet mocniny, faktoriálu, nebo třeba pro setřídění pole podle velikosti (samozřejmě to jde i bez rekurze a možná i lépe). Především na mikroprocesorech je ale třeba si uvědomit, že při zavolání každé funkce se někam do paměti ukládá, odkud ta funkce byla volána, aby se tam program po dokončení volané funkce mohl vrátit. Budu-li tedy mít funkci, která uvnitř svého těla volá sama sebe, a to celé se mi opakuje 100x, budu mít v paměti uložených 101 návratových adres (100x rekurze + odkud byla funkce poprvé zavolána). To se na PC nějak přežije (a když ji zavolám 100 000 000?), ale na mikroprocesoru s malou pamětí to povede ke kolapsu programu. A takovéto chyby se pak velice obtížně hledají. Proto s rekurzí velice opatrně!
+
+
+## Knihovny 
+V okamžiku, kdy mám napsáno několik funkcí, zajišťujících například obsluhu nějaké periferie, je vhodné tyto funkce vyjmout z hlavního zdrojového souboru a vytvořit pro ně soubor vlastní (vhodně pojmenovaný). Takto vytvořeným souborům se říká knihovny, nebo hlavičkové soubory. Zpravidla mívají příponu `.h`. K našemu programu pak takovou knihovnu připojíme pomocí příkazu `#include "/*jméno knihovny*/"` (pozor, za tímto řádkem není středník). Od tohoto okamžiku se můžeme chovat jako by celý obsah přiloženého souboru byl napsán v hlavním zdrojovém souboru.
+
+Výhodou toho je, že takto vytvořenou knihovnu můžeme poté použít ve více programech a nemusím funkce do každého zvlášť kopírovat. Dále to zvedá přehlednost kódu - je-li dlouhý kód rozdělen po kratších kouscích do více souborů, lépe se čte (tedy pokud je rozdělení smysluplné - každý soubor se kompletně stará o jednu věc).
+
+Standardní knihovny se připojují pomocí `#include </*jméno knihovny*/>`.
+
+Pro seznam standardních knihoven na PC doporučuji stránky http://cplusplus.com/reference/. Jsou sice anglicky, ale najdete zde kompletní standardní knihovny i s příklady použití.
+
+Nejpoužívanější knihovny na mikroprocesorech Atmel:
+
+|  knihovna         | popis                                                                                              |
+| :---------------- | --------------------------------------------------------------------------------                   |
+|  avr/io.h         | Pojmenování registrů procesoru, první soubor který se připojuje |
+|  avr/interrupt.h  | Obsluha přerušení |
+|  math.h           | knihovna matematických funkcí; v AVR Studiu 5 nezbytná pro funkci knihovny delay |
+|  util/delay.h     | knihovna obsahující funkce pro tzv. bussy wait (prostě pro čekání určitý čas) |
+|  avrlib           | Soubor knihoven pro mikroprocesory Atmel napsaný u nás na Robotárně; |
+|                   | ke stažení <http://technika.tasemnice.eu/trac/browser/avrlib> |
