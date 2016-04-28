@@ -519,9 +519,9 @@ Nejpoužívanější knihovny na mikroprocesorech Atmel:
 
 |  knihovna         | popis                                                                                              |
 | :---------------- | --------------------------------------------------------------------------------                   |
-|  avr/io.h         | Pojmenování registrů procesoru, první soubor který se připojuje |
-|  avr/interrupt.h  | Obsluha přerušení |
+|  avr/io.h         | pojmenování registrů procesoru, první soubor který se připojuje |
+|  avr/interrupt.h  | obsluha přerušení |
 |  math.h           | knihovna matematických funkcí; v AVR Studiu 5 nezbytná pro funkci knihovny delay |
 |  util/delay.h     | knihovna obsahující funkce pro tzv. bussy wait (prostě pro čekání určitý čas) |
-|  avrlib           | Soubor knihoven pro mikroprocesory Atmel napsaný u nás na Robotárně; |
+|  avrlib           | soubor knihoven pro mikroprocesory Atmel napsaný u nás na Robotárně |
 |                   | ke stažení <http://technika.tasemnice.eu/trac/browser/avrlib> |
